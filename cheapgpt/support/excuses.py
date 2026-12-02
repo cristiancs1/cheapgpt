@@ -123,12 +123,12 @@ class ExcuseService:
         self._history.append(excuse)
         return excuse
 
-    def _pick_reason(self, service: str, severity: str, days_down: int) -> str:
-        reasons = REASONS[severity]
-        return reasons[(days_down + len(service)) % len(reasons)]
+    def _pick_reason(self, outage: Outage) -> str:
+        reasons = REASONS[outage.severity]
+        return reasons[(outage.days_down + len(outage.service)) % len(reasons)]
 
-    def _repair_days(self, service: str, severity: str, days_down: int) -> int:
-        days = BASE_REPAIR_DAYS[severity] + days_down
-        if service == "chat" and severity != "leve":
+    def _repair_days(self, outage: Outage) -> int:
+        days = BASE_REPAIR_DAYS[outage.severity] + outage.days_down
+        if outage.service == "chat" and outage.severity != "leve":
             days += 1
         return days
