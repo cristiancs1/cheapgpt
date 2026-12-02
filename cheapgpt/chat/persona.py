@@ -31,31 +31,31 @@ _MOOD_STYLE = {
 }
 
 
-def _truncate(d):
-    tmp = d.strip()
-    if len(tmp) > 280:
-        tmp = tmp[:277] + "..."
-    return tmp
+def _truncate(raw_reply):
+    trimmed = raw_reply.strip()
+    if len(trimmed) > 280:
+        trimmed = trimmed[:277] + "..."
+    return trimmed
 
 
-def _build(emoji, d, flg, remate):
-    x2 = (
+def _build(emoji, raw_reply, include_signature, remate):
+    reply = (
         emoji
         + " "
-        + _truncate(d)
+        + _truncate(raw_reply)
         + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
     )
-    if flg:
-        x2 = x2 + "\n— Tu asistente de confianza " + remate
-    return x2
+    if include_signature:
+        reply = reply + "\n— Tu asistente de confianza " + remate
+    return reply
 
 
-def format_reply(d, mood, flg=True):
+def format_reply(raw_reply, mood, include_signature=True):
     if mood == "chistoso":
-        return _build("😂", d, flg, "(confianza baja)")
+        return _build("😂", raw_reply, include_signature, "(confianza baja)")
     elif mood == "sarcastico":
-        return _build("🙄", d, flg, "(no te hagas ilusiones)")
+        return _build("🙄", raw_reply, include_signature, "(no te hagas ilusiones)")
     elif mood == "dramatico":
-        return _build("😭", d, flg, "(entre lagrimas)")
+        return _build("😭", raw_reply, include_signature, "(entre lagrimas)")
     else:
         raise ValueError(f"Humor invalido: {mood}")
